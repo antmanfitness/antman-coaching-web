@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Set Orbit" />
+    <meta name="description" content="Set Orbit — training and nutrition coaching with ANTMANFITNESS." />
+    <link rel="icon" type="image/png" href="/antman-coaching-web/favicon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/antman-coaching-web/icon-192.png" />
+    <link rel="apple-touch-icon" href="/antman-coaching-web/apple-touch-icon.png" />
+    <link rel="manifest" href="/antman-coaching-web/manifest.webmanifest" />
+    <!-- Home-screen launch images (black + white Set Orbit mark) so iOS never flashes white on open. -->
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/antman-coaching-web/splash/launch-750x1334.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/antman-coaching-web/splash/launch-828x1792.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/antman-coaching-web/splash/launch-1125x2436.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/antman-coaching-web/splash/launch-1170x2532.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/antman-coaching-web/splash/launch-1179x2556.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/antman-coaching-web/splash/launch-1206x2622.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/antman-coaching-web/splash/launch-1242x2688.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/antman-coaching-web/splash/launch-1284x2778.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/antman-coaching-web/splash/launch-1290x2796.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/antman-coaching-web/splash/launch-1320x2868.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/antman-coaching-web/splash/launch-1242x2208.png" />
+    <title>Set Orbit</title>
+    <style>
+      /* Cold-launch splash (shown by the inline script below; React fades it out when ready). */
+      html.bs-on, html.bs-on body { background: #000; }
+      #boot-splash { position: fixed; inset: 0; z-index: 2147483000; display: none; place-items: center; transition: opacity 0.38s cubic-bezier(0.32, 0.72, 0, 1); }
+      #boot-splash .bs-bg { position: absolute; inset: 0; background: radial-gradient(60% 40% at 50% 46%, rgba(47, 128, 255, 0.16), transparent 70%), #000; transition: opacity 0.5s ease 0.06s, transform 0.6s cubic-bezier(0.32, 0.72, 0, 1); }
+      #boot-splash .bs-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+      #boot-splash.burst { pointer-events: none; }
+      #boot-splash.burst .bs-bg { opacity: 0; transform: scale(1.08); }
+      #boot-splash.burst .bs-mark img { opacity: 0 !important; transform: scale(1.12) !important; transition: opacity 0.14s ease, transform 0.3s cubic-bezier(0.32, 0.72, 0, 1); animation: none; }
+      #boot-splash.burst .bs-word, #boot-splash.burst .bs-mark::before { opacity: 0 !important; transition: opacity 0.18s ease; animation: none; }
+      html.bs-reveal .screen { animation: bs-reveal 0.6s cubic-bezier(0.32, 0.72, 0, 1) both; }
+      @keyframes bs-reveal { from { opacity: 0; transform: scale(0.965); } to { opacity: 1; transform: none; } }
+      #boot-splash.show { display: grid; }
+      #boot-splash.out { opacity: 0; pointer-events: none; }
+      #boot-splash .bs-stack { position: relative; display: grid; justify-items: center; gap: 14px; transform: translateY(-2%); }
+      #boot-splash .bs-mark { position: relative; width: 150px; height: 150px; }
+      #boot-splash .bs-mark::before { content: ''; position: absolute; inset: -34px; border-radius: 50%; background: radial-gradient(circle, rgba(47, 128, 255, 0.5), rgba(47, 128, 255, 0) 68%); filter: blur(8px); opacity: 0; animation: bs-glow 1.2s ease-out 0.1s forwards; }
+      #boot-splash .bs-mark img { position: relative; display: block; width: 100%; height: 100%; opacity: 0; transform: scale(0.9); animation: bs-in 0.62s cubic-bezier(0.32, 0.72, 0, 1) forwards; }
+      #boot-splash .bs-word { line-height: 0; opacity: 0; animation: bs-word 0.6s ease-out 0.22s forwards; }
+      #boot-splash .bs-word img { display: block; width: 132px; height: auto; opacity: 0.92; }
+      #boot-splash.out .bs-stack { transform: translateY(-2%) scale(1.04); transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1); }
+      @keyframes bs-in { to { opacity: 1; transform: scale(1); } }
+      @keyframes bs-glow { 0% { opacity: 0; transform: scale(0.8); } 60% { opacity: 1; } 100% { opacity: 0.75; transform: scale(1); } }
+      @keyframes bs-word { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) {
+        #boot-splash .bs-mark img, #boot-splash .bs-word { animation: none; opacity: 1; transform: none; }
+        #boot-splash .bs-mark::before { animation: none; opacity: 0.6; }
+        #boot-splash, #boot-splash.out .bs-stack { transition: opacity 0.2s linear; transform: none; }
+      }
+    </style>
+    <script>
+      // Bust a stuck home-screen install: if this HTML is newer than the last
+      // version we ran, wipe service workers + caches once, then reload.
+      (function () {
+        var BUILT = '161'
+        if (!BUILT || BUILT.indexOf('__') === 0) return
+        var KEY = 'antman-app-v'
+        try {
+          var last = localStorage.getItem(KEY)
+          if (last === BUILT) return
+          localStorage.setItem(KEY, BUILT)
+          if (!last) return // first run of this device on any build — no wipe needed
+          window.__bsReloading = true // this page is replaced in a moment; the reloaded page plays the splash
+          var done = function () {
+            var u = new URL(location.href)
+            u.searchParams.set('_fresh', String(Date.now()))
+            location.replace(u.pathname + u.search + u.hash)
+          }
+          var tasks = []
+          if ('serviceWorker' in navigator) tasks.push(navigator.serviceWorker.getRegistrations().then(function (regs) { return Promise.all(regs.map(function (r) { return r.unregister() })) }))
+          if (window.caches) tasks.push(caches.keys().then(function (keys) { return Promise.all(keys.map(function (k) { return caches.delete(k) })) }))
+          Promise.all(tasks).then(done).catch(done)
+        } catch (e) {}
+      })()
+    </script>
+    <style>
+      /* v139: portrait only. Phones in landscape get a full-screen "rotate" card; the app underneath is hidden.
+         v151: the max-height: 500px test also keeps it off the open iPhone Duo (shorter side ≥ 560 px), which may be
+         used in any orientation; the closed Duo (~375 px wide) still gets it like any iPhone.
+         CSS-first so it works on the splash and login before JS boots. Only short (≤500px tall) touch screens that are
+         clearly wider than tall match, so desktop, tablets and a portrait phone with the keyboard open never do. */
+      #rotate-lock { display: none; }
+      @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) and (min-aspect-ratio: 13/10) {
+        html, body { overflow: hidden !important; height: 100% !important; overscroll-behavior: none; }
+        body > *:not(#rotate-lock) { visibility: hidden !important; pointer-events: none !important; }
+        #rotate-lock { position: fixed; inset: 0; z-index: 2147483600; display: grid; place-items: center; padding: 16px max(16px, env(safe-area-inset-right)) 16px max(16px, env(safe-area-inset-left)); box-sizing: border-box; overflow: hidden; background: radial-gradient(60% 60% at 50% 45%, rgba(47, 128, 255, 0.18), transparent 70%), #000; color: #fff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; text-align: center; visibility: visible !important; }
+        html[data-theme='light'] #rotate-lock { background: radial-gradient(60% 60% at 50% 45%, rgba(47, 128, 255, 0.14), transparent 70%), #f5f7fb; color: #0b1220; }
+        #rotate-lock .rl-stack { display: grid; justify-items: center; gap: 10px; max-width: 420px; }
+        #rotate-lock .rl-logo { width: 54px; height: 54px; }
+        #rotate-lock .rl-logo.dark { display: none; }
+        html[data-theme='light'] #rotate-lock .rl-logo.light { display: none; }
+        html[data-theme='light'] #rotate-lock .rl-logo.dark { display: block; }
+        #rotate-lock svg { width: 64px; height: 64px; color: #2f80ff; animation: rl-turn 2.4s ease-in-out infinite; }
+        #rotate-lock b { font-size: 20px; line-height: 1.25; }
+        #rotate-lock p { margin: 0; font-size: 14px; opacity: 0.72; }
+      }
+      @keyframes rl-turn { 0%, 20% { transform: rotate(90deg); } 55%, 100% { transform: rotate(0deg); } }
+      @media (prefers-reduced-motion: reduce) { #rotate-lock svg { animation: none; } }
+      html.reduce-motion #rotate-lock svg { animation: none; }
+    </style>
+    <script type="module" crossorigin src="/antman-coaching-web/assets/index-B5WwclPM.js"></script>
+    <link rel="modulepreload" crossorigin href="/antman-coaching-web/assets/rolldown-runtime-Dd_uD5pT.js">
+    <link rel="stylesheet" crossorigin href="/antman-coaching-web/assets/index-z5WpaayG.css">
+  </head>
+  <body>
+    <div id="rotate-lock" role="alert" aria-live="polite"><div class="rl-stack"><img class="rl-logo light" src="/antman-coaching-web/brand/setorbit-mark-white-160.png" alt="Set Orbit" width="54" height="54" /><img class="rl-logo dark" src="/antman-coaching-web/brand/setorbit-mark-black-160.png" alt="Set Orbit" width="54" height="54" /><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2" /><path d="M11 18.5h2" /></svg><b>Rotate your phone to portrait</b><p>Set Orbit works best upright.</p></div></div>
+    <script>
+      // v139: lock to portrait where the browser allows it (installed Android PWAs). Never throws.
+      // v151: only on phone-sized screens (shorter side < 560 CSS px). A big open foldable (iPhone Duo open) may rotate
+      // freely; folding/unfolding re-checks and locks or unlocks to match.
+      (function () {
+        function big() { return Math.min(window.innerWidth, window.innerHeight) >= 560 }
+        var locked = false
+        function apply() { try { var o = screen.orientation; if (!o) return
+          if (big()) { if (locked && typeof o.unlock === 'function') o.unlock(); locked = false }
+          else if (!locked && typeof o.lock === 'function') { var r = o.lock('portrait'); locked = true; if (r && typeof r.catch === 'function') r.catch(function () { locked = false }) }
+        } catch (e) {} }
+        apply(); window.addEventListener('resize', apply)
+      })()
+    </script>
+    <div id="boot-splash" aria-hidden="true"><div class="bs-bg"></div><div class="bs-stack"><div class="bs-mark"><img src="/antman-coaching-web/brand/setorbit-mark-white.png" alt="" width="150" height="150" /></div><div class="bs-word"><img src="/antman-coaching-web/brand/setorbit-wordmark-white.png" alt="Set Orbit" width="132" height="22" /></div></div></div>
+    <script>
+      // App-open splash: plays on every fresh page load (incl. the reload after an update) and when the app
+      // comes back to the foreground after 30+ min away. Skipped only in the iOS app (native splash), with
+      // ?nosplash, and on the instant version-bust page that is about to reload (so it never plays twice).
+      (function () {
+        var el = document.getElementById('boot-splash'); if (!el) return
+        var html = document.documentElement
+        // Drop the cache-buster from the address bar so it never sticks around.
+        try { if (/[?&]_fresh=/.test(location.search)) { var cu = new URL(location.href); cu.searchParams.delete('_fresh'); history.replaceState(history.state, '', cu.pathname + cu.search + cu.hash) } } catch (e) {}
+        var native = /^capacitor:/.test(location.protocol) || !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        var AWAY = 30 * 60 * 1000
+        var shownAt = 0, active = false, closing = false, raf = 0, timers = []
+        var later = function (fn, ms) { timers.push(setTimeout(fn, ms)) }
+        var finish = function () {
+          active = false; closing = false
+          if (raf) cancelAnimationFrame(raf); raf = 0
+          el.classList.remove('show', 'burst', 'out'); html.classList.remove('bs-on')
+          var cv = el.querySelector('canvas'); if (cv) cv.parentNode.removeChild(cv)
+          setTimeout(function () { html.classList.remove('bs-reveal') }, 700)
+        }
+        // Exit: the logo bursts into red/white sparkles (canvas, ~0.6 s) while the app fades/scales in underneath.
+        var burst = function () {
+          var img = el.querySelector('img'), r = img.getBoundingClientRect()
+          if (!r.width) { finish(); return }
+          var W = innerWidth, H = innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1)
+          var c = document.createElement('canvas'); c.className = 'bs-canvas'; c.width = W * dpr; c.height = H * dpr; el.appendChild(c)
+          var g = c.getContext('2d'); if (!g) { finish(); return }
+          g.scale(dpr, dpr)
+          var px = null, N = 48
+          try { var sc = document.createElement('canvas'); sc.width = sc.height = N; var sg = sc.getContext('2d'); sg.drawImage(img, 0, 0, N, N); px = sg.getImageData(0, 0, N, N).data } catch (e) {}
+          var cx = r.left + r.width / 2, cy = r.top + r.height / 2, R = r.width / 2, P = []
+          for (var i = 0; i < 210; i++) {
+            var a = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random()) * R, x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d, col = null
+            if (px) { var ix = Math.min(N - 1, Math.floor((x - r.left) / r.width * N)), iy = Math.min(N - 1, Math.floor((y - r.top) / r.height * N)), k = (iy * N + ix) * 4; if (px[k] + px[k + 1] + px[k + 2] > 230) col = px[k] > 150 && px[k + 1] < 110 ? '#2f80ff' : '#ffffff' }
+            if (!col) col = Math.random() < 0.62 ? '#2f80ff' : '#ffffff'
+            var sp = (0.55 + Math.random() * 1.3) * (90 + d * 1.6)
+            P.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 20, s: 1.2 + Math.random() * 2.4, c: col, star: Math.random() < 0.28 })
+          }
+          el.classList.add('burst')
+          html.classList.remove('bs-on'); html.classList.add('bs-reveal')
+          var T = 640, t0 = performance.now()
+          var frame = function (now) {
+            var p = Math.min(1, (now - t0) / T), e = 1 - Math.pow(1 - p, 3), alpha = Math.pow(1 - p, 1.3)
+            g.clearRect(0, 0, W, H); g.globalCompositeOperation = 'lighter'
+            for (var j = 0; j < P.length; j++) {
+              var q = P[j], X = q.x + q.vx * e, Y = q.y + q.vy * e + 46 * p * p, S = q.s * (1 - 0.45 * p)
+              g.globalAlpha = alpha; g.fillStyle = q.c
+              if (q.star) { g.fillRect(X - S * 2.2, Y - S * 0.35, S * 4.4, S * 0.7); g.fillRect(X - S * 0.35, Y - S * 2.2, S * 0.7, S * 4.4) }
+              else { g.beginPath(); g.arc(X, Y, S, 0, 6.2832); g.fill() }
+            }
+            if (p < 1) raf = requestAnimationFrame(frame); else finish()
+          }
+          raf = requestAnimationFrame(frame)
+        }
+        var hide = function () {
+          if (!active || closing) return; closing = true
+          var wait = Math.max(0, 800 - (Date.now() - shownAt)) // minimum ~0.8 s so it never just flickers
+          later(function () {
+            if (!active) return
+            if (reduce) { el.classList.add('out'); later(finish, 420); return } // reduced motion: plain fade
+            try { burst() } catch (e) { el.classList.add('out'); later(finish, 420) }
+          }, wait)
+        }
+        /** Play the splash. auto = the app is already loaded, so it exits on its own after the minimum. */
+        var show = function (auto) {
+          for (var t = 0; t < timers.length; t++) clearTimeout(timers[t]); timers = []
+          if (raf) cancelAnimationFrame(raf); raf = 0
+          var cv = el.querySelector('canvas'); if (cv) cv.parentNode.removeChild(cv)
+          el.classList.remove('show', 'burst', 'out'); void el.offsetWidth // restart the intro animations
+          active = true; closing = false; shownAt = Date.now()
+          html.classList.remove('bs-reveal'); html.classList.add('bs-on'); el.classList.add('show')
+          if (auto) later(hide, 1150)
+          later(hide, 2000) // hard cap: never hold the app longer than ~2 s
+        }
+        window.__hideBootSplash = hide
+        window.__showBootSplash = function () { show(true) }
+        // Back in the foreground after 30+ min away (iOS keeps home-screen apps alive, so this is the usual "open").
+        var hiddenAt = 0
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return }
+          if (!native && hiddenAt && Date.now() - hiddenAt >= AWAY) show(true)
+          hiddenAt = 0
+        })
+        window.addEventListener('pageshow', function (e) { if (e.persisted && !native && hiddenAt && Date.now() - hiddenAt >= AWAY) { hiddenAt = 0; show(true) } })
+        var skip = native || window.__bsReloading || /[?&]nosplash/.test(location.search)
+        if (!skip) show(false)
+      })()
+    </script>
+    <div id="root"></div>
+  </body>
+</html>
